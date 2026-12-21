@@ -550,23 +550,29 @@
     transition: border-color 0.16s ease !important;
   }
   #geography .rounded-2xl a.rounded-xl.border.route-link:hover {
-    /* Отступ под фиксированную шапку на мобильных и планшетах */
-@media (max-width: 767px) {
-  body {
-    padding-top: 76px !important;
+    /* Гарантированный отступ Hero под фиксированную шапку */
+html body {
+  padding-top: 0 !important;
+}
+#heroSection {
+  padding-top: 96px !important;
+}
+@media (min-width: 768px) {
+  #heroSection {
+    padding-top: 132px !important;
   }
 }
-@media (min-width: 768px) and (max-width: 1279px) {
-  body {
-    padding-top: 112px !important;
+@media (min-width: 1280px) {
+  #heroSection {
+    padding-top: 124px !important;
   }
 }
-/* Чтобы кнопка "Обсудить задачу" не обрезалась на 1024px */
+/* Чтобы переход по ссылкам (#calculator и др.) не залезал под шапку */
+section[id] {
+  scroll-margin-top: 108px !important;
+}
+/* Кнопка "Обсудить задачу" не обрезается на 1024px */
 @media (min-width: 1024px) and (max-width: 1199px) {
-  header .nf-header-inner,
-  header nav {
-    gap: 12px !important;
-  }
   #headerCtaBtn {
     padding-left: 12px !important;
     padding-right: 12px !important;
@@ -574,5 +580,3 @@
     white-space: nowrap !important;
   }
 }
-    border-color: #E83E14 !important;
-  }
