@@ -580,3 +580,33 @@ section[id] {
     white-space: nowrap !important;
   }
 }
+/* Планшеты / iPad Pro 13 (1024–1279px): убираем тесноту и вытянутые карточки */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  /* Возвращаем +96px ширины: 32px вместо 80px по бокам */
+  section > div,
+  header > div,
+  footer > div {
+    padding-left: 32px !important;
+    padding-right: 32px !important;
+  }
+
+  /* Отрасли: 2 широкие карточки вместо 4 узких */
+  #industriesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  /* Услуги и отзывы: более компактные отступы и высота */
+  #servicesTrack > *,
+  #reviews .nf-rev-slide > div {
+    padding: 20px !important;
+  }
+
+  /* Кнопка в шапке не упирается в край */
+  #headerCtaBtn {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+}
