@@ -1117,17 +1117,37 @@
         chatState.contact = val;
         if (typeof window.nfSendLead === 'function') {
           try {
-            const _cart = (typeof calcCartTotals === 'function') ? calcCartTotals(chatState.items) : { totalQty: 0, total: 0 };
-            const _itemsTxt = Array.isArray(chatState.items) && chatState.items.length
-              ? chatState.items.map(it => (it.name || it.tier || '') + ' x' + (it.qty || 1)).join(', ')
+            const _cart = (typeof calcCartTotals === 'function') ? calcCartTotals(chatState.items) : { totalQty: 0, total: 0, discAmt: 0, details: [] };
+            const _itemsList = Array.isArray(chatState.items) ? chatState.items : [];
+            const _itemsTxt = _itemsList.length
+              ? _itemsList.map(it => {
+                  const _t = (tiers && tiers[it.tierKey]) ? tiers[it.tierKey] : null;
+                  const _roleName = it.label || it.name || (_t ? _t.name : '') || it.tierKey || 'Позиция';
+                  const _q = it.qty || 1;
+                  const _w = it.warrM || (_t ? _t.minM : '');
+                  return _roleName + ' — ' + _q + ' чел.' + (_w ? ' (гарантия ' + _w + ' мес.)' : '');
+                }).join(', ')
               : '';
+            const _cities = Array.isArray(chatState.cities) && chatState.cities.length
+              ? chatState.cities.join(', ')
+              : (chatState.city || '');
+            const _ctxParts = [];
+            if (_cart.totalQty > 0) {
+              _ctxParts.push('Смета: ' + formatRub(_cart.total) + ' (' + _cart.totalQty + ' чел.)');
+            }
+            if (_cart.discAmt > 0) {
+              _ctxParts.push('Скидка: −' + formatRub(_cart.discAmt));
+            }
+            if (_cities) {
+              _ctxParts.push('Город: ' + _cities);
+            }
             window.nfSendLead({
               source: 'Чат-бот Яна',
               name: cleanName,
               contact: val,
               channel: chatState.channel || '',
               vacancy: _itemsTxt || (chatState.lastQuery || ''),
-              context: (_cart.totalQty > 0 ? ('Смета: ' + formatRub(_cart.total) + ' (' + _cart.totalQty + ' чел.)') : '') + (chatState.city ? (' · Город: ' + chatState.city) : '')
+              context: _ctxParts.join(' | ')
             });
           } catch (_e) {}
         }
