@@ -1115,6 +1115,22 @@
         const cleanName = nameCheck.displayName || rawName;
         chatState.userName = cleanName;
         chatState.contact = val;
+        if (typeof window.nfSendLead === 'function') {
+          try {
+            const _cart = (typeof calcCartTotals === 'function') ? calcCartTotals(chatState.items) : { totalQty: 0, total: 0 };
+            const _itemsTxt = Array.isArray(chatState.items) && chatState.items.length
+              ? chatState.items.map(it => (it.name || it.tier || '') + ' x' + (it.qty || 1)).join(', ')
+              : '';
+            window.nfSendLead({
+              source: 'Чат-бот Яна',
+              name: cleanName,
+              contact: val,
+              channel: chatState.channel || '',
+              vacancy: _itemsTxt || (chatState.lastQuery || ''),
+              context: (_cart.totalQty > 0 ? ('Смета: ' + formatRub(_cart.total) + ' (' + _cart.totalQty + ' чел.)') : '') + (chatState.city ? (' · Город: ' + chatState.city) : '')
+            });
+          } catch (_e) {}
+        }
         card.remove();
         addUserBubble(`${cleanName} · ${chatState.channel}: ${val}`);
         showBotTyping(() => {
