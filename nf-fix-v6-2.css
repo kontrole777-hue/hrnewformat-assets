@@ -1,0 +1,598 @@
+/* 1. ШИРОКИЙ МАКЕТ НА ПК: фоны 100%, боковые отступы 80px по всей странице + укрупнённая типографика */
+  section, footer, header {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  section .max-w-7xl,
+  header .max-w-7xl,
+  footer .max-w-7xl,
+  #heroSection > .nf-hero-wrap {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  @media (min-width: 1200px) {
+    section .max-w-7xl,
+    header .max-w-7xl,
+    footer .max-w-7xl,
+    #heroSection > .nf-hero-wrap {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding-left: 80px !important;
+      padding-right: 80px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+  }
+  @media (min-width: 1280px) {
+    #heroSection h1 {
+      font-size: clamp(2.6rem, 3.4vw, 3.65rem) !important;
+      line-height: 1.08 !important;
+    }
+    section h2,
+    #popularRolesBlock h3 {
+      font-size: clamp(2rem, 2.5vw, 2.75rem) !important;
+      line-height: 1.12 !important;
+    }
+    section h3 {
+      font-size: clamp(1.18rem, 1.35vw, 1.45rem) !important;
+      line-height: 1.25 !important;
+    }
+    /* Комфортная шкала чтения на ПК для широкого экрана с отступами 80px */
+    section .text-\[10px\]:not(h1):not(h2):not(h3),
+    footer .text-\[10px\] {
+      font-size: 12px !important;
+    }
+    section .text-\[11px\]:not(h1):not(h2):not(h3),
+    footer .text-\[11px\] {
+      font-size: 13px !important;
+    }
+    section .text-xs:not(h1):not(h2):not(h3),
+    footer .text-xs {
+      font-size: 14.5px !important;
+    }
+    section .text-sm:not(h1):not(h2):not(h3),
+    footer .text-sm {
+      font-size: 16px !important;
+    }
+    section .text-base:not(h1):not(h2):not(h3),
+    footer .text-base {
+      font-size: 17.5px !important;
+    }
+    section .max-w-2xl > p,
+    section .max-w-3xl > p,
+    #popularRolesBlock p {
+      font-size: 17.5px !important;
+      line-height: 1.55 !important;
+    }
+    section p.text-xs {
+      font-size: 14.5px !important;
+      line-height: 1.5 !important;
+    }
+    section p.text-sm {
+      font-size: 16px !important;
+      line-height: 1.55 !important;
+    }
+  }
+  .t123 .t-container, .t123 .t-col, .t123 .t-width_12 {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  /* 2. Подвал во весь экран с тонкой белой полосой сверху */
+  footer, #sitemap {
+    width: 100% !important;
+    background-color: #0B0F11 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.22) !important;
+  }
+
+  /* 3. Бегущая строка под HERO (как в прототипе: ФИКСАЦИЯ СМЕТЫ В ДОГОВОРЕ · ЭДО И NDA...) */
+  #nfHeroTicker {
+    width: 100%;
+    overflow: hidden;
+    background: #0B0F11;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 13px 0;
+  }
+  #nfHeroTickerTrack {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+  }
+  .nf-ticker-item {
+    display: inline-flex;
+    align-items: center;
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245, 241, 232, 0.88);
+    padding: 0 28px;
+  }
+  .nf-ticker-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: #E83E14;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* 4. Бегущая строка логотипов клиентов */
+  .nf-cln-viewport {
+    overflow: hidden !important;
+    width: 100% !important;
+  }
+  .nf-cln-track {
+    display: flex !important;
+    width: max-content !important;
+    align-items: center !important;
+    gap: 2.25rem !important;
+    animation: none !important;
+  }
+
+  /* 5. 09 // База знаний HR: полная ширина правого списка + все 7 статей + фирменные горизонтальные разделители */
+  #articles > div > div.border-b {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+  }
+  #articleIndexList {
+    max-height: none !important;
+    overflow: visible !important;
+    width: 100% !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+  }
+  #articleIndexList > button.art-idx-btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+  }
+  #articleIndexList > button.art-idx-btn + button.art-idx-btn {
+    border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+  }
+  #articles img {
+    background: linear-gradient(135deg, #1E292E 0%, #11171A 100%);
+  }
+
+  /* 6. Плавная диагональная анимация заголовков и карточек при скролле */
+  .nf-scroll-card {
+    opacity: 0;
+    transform: translate3d(var(--nf-dx, -26px), 34px, 0) scale(0.975);
+    transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .nf-scroll-card.is-in {
+    opacity: 1 !important;
+    transform: translate3d(0, 0, 0) scale(1) !important;
+  }
+  /* 7. Эталонная высота Hero + матовое стекло внутренней карточки + разделители цифр */
+  @media (min-width: 1024px) {
+    #heroSection {
+      min-height: clamp(620px, 78vh, 760px) !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+  }
+  /* Внешний контейнер колонки полностью прозрачный */
+  #heroSection .nf-hero-grid > div:last-child {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  /* Внутренняя карточка «Воронка New Format» — матовое стекло 1-в-1 как на прототипе */
+  #heroSection .nf-hero-grid > div:last-child > div {
+    background: rgba(11, 15, 17, 0.52) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+  }
+  /* Внутренние плашки шагов внутри карточки */
+  #heroSection .nf-hero-grid > div:last-child > div .space-y-2\.5 > div,
+  #heroSection .nf-hero-grid > div:last-child > div .space-y-3\.5 > div {
+    background: rgba(255, 255, 255, 0.055) !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 12px !important;
+  }
+  /* Линия сверху и вертикальные разделители между 10 лет | 14 дней | 96% | 85% */
+  #heroSection .nf-hero-kpis {
+    border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+    padding-top: 20px !important;
+  }
+  @media (min-width: 640px) {
+    #heroSection .nf-hero-kpis > div + div {
+      border-left: 1px solid rgba(255, 255, 255, 0.16) !important;
+      padding-left: 20px !important;
+    }
+  }
+
+  /* 7. 08 // География: чёткие обводки на фото, карточках, чипах, KPI и нижних плашках */
+  #cityInfoBox {
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+  #cityInfoBox .rounded-xl.overflow-hidden.border,
+  #cityInfoBox .rounded-full.border,
+  #cityInfoBox .rounded-md.border {
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  }
+  #cityInfoBox .city-role-chip {
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+  #cityInfoBox .rounded-xl.border {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  #cityInfoBox .border-t {
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  #cityInfoBox .city-page-route {
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  }
+  #geography .rounded-2xl.border {
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  #geography .rounded-2xl .rounded-xl.border {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* 8. 10 // FAQ аккордеон: плавное раскрытие (всегда открыта 1 карточка) */
+  #faqAccordion .faq-body {
+    display: grid !important;
+    grid-template-rows: 0fr !important;
+    transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  }
+  #faqAccordion .faq-item.is-open .faq-body {
+    grid-template-rows: 1fr !important;
+  }
+  #faqAccordion .faq-body-inner {
+    overflow: hidden !important;
+    min-height: 0 !important;
+  }
+
+  /* 9. 05 // Отзывы: увеличение текстов в карточках на +1px (включая цитату blockquote) */
+  @media (min-width: 1280px) {
+    #reviews blockquote {
+      font-size: 15px !important;
+      line-height: 1.58 !important;
+    }
+    #reviews .text-\[10px\] {
+      font-size: 13px !important;
+    }
+    #reviews .text-\[11px\] {
+      font-size: 14px !important;
+    }
+  }
+
+  /* 10. 07 // HR-досье 87/100: комфортное увеличение мелких текстов внутри обеих карточек */
+  @media (min-width: 1280px) {
+    #expertise-seo .text-\[10px\] {
+      font-size: 12.5px !important;
+      line-height: 1.4 !important;
+    }
+    #expertise-seo .text-\[11px\] {
+      font-size: 13.5px !important;
+      line-height: 1.45 !important;
+    }
+    #expertise-seo .text-\[15px\] {
+      font-size: 16px !important;
+    }
+  }
+
+  /* 11. Глобальный минимум 12px для всех оставшихся микро-текстов 8px–9px (отзывы, FAQ, калькулятор, JS-плашки) */
+  @media (min-width: 1280px) {
+    section .text-\[8px\],
+    section .text-\[9px\],
+    footer .text-\[8px\],
+    footer .text-\[9px\] {
+      font-size: 12px !important;
+      line-height: 1.35 !important;
+    }
+  }
+
+  /* 12. Подвал (#sitemap): комфортные размеры ссылок, описаний, городов и копирайта на ПК */
+  @media (min-width: 1280px) {
+    footer .text-\[11px\],
+    footer p,
+    footer li a {
+      font-size: 14px !important;
+      line-height: 1.5 !important;
+    }
+    footer .text-\[10px\] {
+      font-size: 13px !important;
+      line-height: 1.45 !important;
+    }
+  }
+
+  /* 13. Глобальное восстановление ВСЕХ обводок и разделителей Tailwind v3 (/8, /10, /12, /15) — с border-width + border-style! */
+  .border[class*="border-white/10"] {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  .border[class*="border-white/12"] {
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  }
+  .border[class*="border-white/15"] {
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  }
+  .border-t[class*="border-white/10"],
+  .border-t[class*="border-white/12"],
+  .border-t[class*="border-white/15"] {
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  .border-b[class*="border-white/10"],
+  .border-b[class*="border-white/12"],
+  .border-b[class*="border-white/15"] {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  .border-y[class*="border-white/10"],
+  .border-y[class*="border-white/12"] {
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  .divide-x[class*="divide-white/12"] > :not([hidden]) ~ :not([hidden]),
+  .divide-x[class*="divide-white/10"] > :not([hidden]) ~ :not([hidden]) {
+    border-left: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  .divide-y[class*="divide-white/12"] > :not([hidden]) ~ :not([hidden]),
+  .divide-y[class*="divide-white/10"] > :not([hidden]) ~ :not([hidden]) {
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  .border[class*="border-[#162024]/8"] {
+    border: 1px solid rgba(22, 32, 36, 0.12) !important;
+  }
+  .border[class*="border-[#162024]/10"] {
+    border: 1px solid rgba(22, 32, 36, 0.13) !important;
+  }
+  .border[class*="border-[#162024]/12"] {
+    border: 1px solid rgba(22, 32, 36, 0.16) !important;
+  }
+  .border-t[class*="border-[#162024]/8"],
+  .border-t[class*="border-[#162024]/10"],
+  .border-t[class*="border-[#162024]/12"] {
+    border-top: 1px solid rgba(22, 32, 36, 0.14) !important;
+  }
+  .border-b[class*="border-[#162024]/8"],
+  .border-b[class*="border-[#162024]/10"],
+  .border-b[class*="border-[#162024]/12"] {
+    border-bottom: 1px solid rgba(22, 32, 36, 0.14) !important;
+  }
+  .divide-x[class*="divide-[#162024]/10"] > :not([hidden]) ~ :not([hidden]),
+  .divide-x[class*="divide-[#162024]/12"] > :not([hidden]) ~ :not([hidden]) {
+    border-left: 1px solid rgba(22, 32, 36, 0.14) !important;
+  }
+  .divide-y[class*="divide-[#162024]/10"] > :not([hidden]) ~ :not([hidden]),
+  .divide-y[class*="divide-[#162024]/12"] > :not([hidden]) ~ :not([hidden]) {
+    border-top: 1px solid rgba(22, 32, 36, 0.14) !important;
+  }
+
+  /* 14. 01 // Калькулятор: точное совпадение рамок и заливки #discBanner (активная скидка 10% / неактивный) */
+  #discBanner[class*="bg-[#E83E14]/12"] {
+    background-color: rgba(232, 62, 20, 0.12) !important;
+    border: 1px solid rgba(232, 62, 20, 0.45) !important;
+  }
+  #discBanner[class*="border-white/15"] {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  }
+  #calculator .border-b {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* 15. 01 // Калькулятор: точная живая обводка карточек + кнопки +/- */
+  #calculator .tier-btn:not(.is-active) {
+    border: 1px solid rgba(255, 255, 255, 0.85) !important;
+    transition: border-color 0.16s ease, background-color 0.16s ease !important;
+    outline: none !important;
+  }
+  #calculator .tier-btn:not(.is-active):hover {
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+  }
+  #calculator .tier-btn.is-active {
+    border: 1px solid rgba(232, 62, 20, 0.85) !important;
+    box-shadow: 0 0 24px -6px rgba(232, 62, 20, 0.45) !important;
+    outline: none !important;
+  }
+  #warrMinus, #warrPlus, #qtyMinus, #qtyPlus {
+    border: 1px solid transparent !important;
+    transition: border-color 0.15s ease, background-color 0.15s ease !important;
+  }
+  #warrMinus:hover, #warrPlus:hover, #qtyMinus:hover, #qtyPlus:hover {
+    border-color: rgba(255, 255, 255, 0.42) !important;
+    background-color: rgba(255, 255, 255, 0.10) !important;
+  }
+
+  /* 16. 05 // Отзывы: фирменная изумрудная обводка и левая полоса у плашки «Итог:» */
+  #reviews .border-l-2[class*="border-l-emerald-400"] {
+    border: 1px solid rgba(52, 211, 153, 0.28) !important;
+    border-left: 2px solid #34d399 !important;
+  }
+  #reviews .border-l-2[class*="border-l-emerald-600"] {
+    border: 1px solid rgba(4, 120, 87, 0.20) !important;
+    border-left: 2px solid #059669 !important;
+  }
+
+  /* 17. 01 // Калькулятор: яркая белая вертикальная полоса между «Другие агентства» и «Ваша экономия с нами» */
+  #calculator .divide-x[class*="divide-white/12"] > :not([hidden]) ~ :not([hidden]),
+  #calculator .divide-x[class*="divide-white/10"] > :not([hidden]) ~ :not([hidden]) {
+    border-left: 1px solid rgba(255, 255, 255, 0.85) !important;
+  }
+
+  /* 18. 02 // Направления работы: бордер у плашек 01, 02, 03 в цвет текста */
+  #servicesTrack span[class*="border-[#E83E14]/35"] {
+    border: 1px solid rgba(255, 158, 133, 0.70) !important;
+  }
+  #servicesTrack span[class*="border-emerald-400/30"] {
+    border: 1px solid rgba(110, 231, 183, 0.70) !important;
+  }
+  #servicesTrack span[class*="border-amber-300/30"] {
+    border: 1px solid rgba(253, 230, 138, 0.70) !important;
+  }
+
+  /* 19. 03 // Отрасли: раздельные плашки «ФОРМАТ» и «КОНТРОЛЬ» в широких карточках (13, 14) без общей рамки + белая рамка у «ФОРМАТ» в тёмной карточке */
+  @media (min-width: 1024px) {
+    #industriesGrid .lg\:col-span-6 > .grid.grid-cols-2[class*="lg:border-0"] {
+      border: 0 !important;
+      background: transparent !important;
+      gap: 0.5rem !important;
+      padding: 0.25rem 0 0 0 !important;
+      text-align: left !important;
+    }
+    #industriesGrid .lg\:col-span-6 > .grid.grid-cols-2[class*="lg:border-0"] > div {
+      border-radius: 0.75rem !important;
+      padding: 0.5rem 0.75rem !important;
+    }
+    #industriesGrid .lg\:col-span-6 > .grid.grid-cols-2[class*="lg:border-0"] > div[class*="lg:border-[#162024]/10"] {
+      border: 1px solid rgba(22, 32, 36, 0.14) !important;
+      background-color: #F7F6F2 !important;
+    }
+    #industriesGrid .lg\:col-span-6 > .grid.grid-cols-2[class*="lg:border-0"] > div[class*="lg:border-white/12"]:first-child {
+      border: 1px solid rgba(255, 255, 255, 0.55) !important;
+      background-color: rgba(255, 255, 255, 0.04) !important;
+    }
+    #industriesGrid .lg\:col-span-6 > .grid.grid-cols-2[class*="lg:border-0"] > div[class*="lg:border-white/12"]:last-child {
+      border: 1px solid rgba(255, 255, 255, 0.14) !important;
+      background-color: rgba(255, 255, 255, 0.04) !important;
+    }
+  }
+
+  /* 20. 05 // Лента логотипов клиентов (#clientsBand): вертикальные разделители между логотипами */
+  #clientsBand .nf-cln-track .border-r {
+    border-right: 1px solid rgba(22, 32, 36, 0.12) !important;
+  }
+
+  /* 21. Финальная полировка прототипа (полупрозрачная плашка зарплаты на фото ролей оставлена как есть) */
+  [class*="text-[#162024]/45"] {
+    color: rgba(22, 32, 36, 0.45) !important;
+  }
+  .border-l-2[class*="border-l-[#E83E14]"] {
+    border-left: 2px solid #E83E14 !important;
+  }
+  .border-l-2[class*="border-l-amber-500"] {
+    border-left: 2px solid #f59e0b !important;
+  }
+  .shadow-xs {
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  }
+  #clientsBand img[alt="Веттайм"] {
+    height: 54px !important;
+    max-height: 100% !important;
+    width: auto !important;
+  }
+  #clientsBand img[alt="DERI HEEL"] {
+    height: 56px !important;
+    max-height: 100% !important;
+    width: auto !important;
+  }
+  @media (min-width: 640px) {
+    #clientsBand img[alt="Веттайм"] { height: 60px !important; }
+    #clientsBand img[alt="DERI HEEL"] { height: 62px !important; }
+  }
+
+  /* 22. Скрываем служебный toast-баннер прототипа («Маршрут страницы сайта») на боевом сайте */
+  #routeToast {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* 23. 06 // 5 шагов (#sla): обводка плашек 01–05 (обычная / hover белая / пройденная зелёная / активная оранжевая) */
+  #sla .wf-node > div > span[class*="border-white/20"] {
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  }
+  #sla .wf-node:hover > div > span[class*="border-white/20"] {
+    border-color: rgba(255, 255, 255, 0.90) !important;
+  }
+  #sla .wf-node > div > span[class*="border-emerald-400/80"] {
+    border: 2px solid rgba(52, 211, 153, 0.85) !important;
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.30) !important;
+  }
+  #sla .wf-node-halo {
+    border: 1px solid rgba(255, 122, 89, 0.55) !important;
+  }
+
+  /* 24. 03 // Отрасли: зелёная обводка у верхней плашки срока («от 14 дн.» и др.) на каждой карточке */
+  #industriesGrid span[class*="border-emerald-400/30"] {
+    border: 1px solid rgba(52, 211, 153, 0.75) !important;
+  }
+
+  /* 25. 07 // HR-досье: 6 нижних плашек — белая обводка в покое, красная при наведении */
+  #expertise-seo .bg-\[\#0B0F11\] a.route-link {
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    transition: border-color 0.16s ease, color 0.16s ease !important;
+  }
+  #expertise-seo .bg-\[\#0B0F11\] a.route-link:hover {
+    border-color: #E83E14 !important;
+    color: #FF9E85 !important;
+  }
+
+  /* 26. 08 // География: 4 нижние плашки «Форматы федерального найма» — белая обводка в покое, красная при наведении */
+  #geography .rounded-2xl a.rounded-xl.border.route-link {
+    border: 1px solid rgba(255, 255, 255, 0.75) !important;
+    transition: border-color 0.16s ease !important;
+  }
+  #geography .rounded-2xl a.rounded-xl.border.route-link:hover {
+    border-color: #E83E14 !important;
+  }
+
+
+  /* 27. Шапка 1-в-1 как в прототипе: плотные матовые панели, тонкая ободка 12%, без подчёркиваний Tilda */
+  header .mega-panel > div {
+    background-color: #161D20 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.78) !important;
+  }
+  header .mega-panel > div .border-b,
+  header .mega-panel > div .border-t,
+  header .mega-panel > div .border-white\/10 {
+    border-color: rgba(255, 255, 255, 0.10) !important;
+  }
+  header .mega-panel > div .border {
+    border-color: rgba(255, 255, 255, 0.10) !important;
+  }
+  /* Города (топбар) — та же плотная матовая подложка и мягкая ободка */
+  header .nf-top-utility [class*="rounded-2xl"] {
+    background-color: #11171A !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 24px 55px -12px rgba(0, 0, 0, 0.80) !important;
+  }
+  /* Сброс подчёркиваний и системных обводок Tilda в шапке и выпадающих меню */
+  header a:not([href^="mailto:"]),
+  header a:not([href^="mailto:"]):hover,
+  header a:not([href^="mailto:"]):focus,
+  header .mega-panel a,
+  header .mega-panel a:hover,
+  header .mega-panel a:focus,
+  header button,
+  header button:hover {
+    text-decoration: none !important;
+  }
+  /* Плотный тёмный бэкдроп для поиска и модалки + Яна уходит под оверлей */
+  #searchOverlay,
+  #leadModal {
+    background-color: rgba(11, 15, 17, 0.86) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+  }
+  body:has(#leadModal:not(.hidden)) #nfChatWidget,
+  body:has(#searchOverlay:not(.hidden)) #nfChatWidget {
+    z-index: 30 !important;
+  }
