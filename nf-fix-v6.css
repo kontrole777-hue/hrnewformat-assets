@@ -571,50 +571,17 @@ html body {
 section[id] {
   scroll-margin-top: 108px !important;
 }
-/* Кнопка "Обсудить задачу" не обрезается на 1024px */
-@media (min-width: 1024px) and (max-width: 1199px) {
-  #headerCtaBtn {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-  }
-}
-/* Планшеты / iPad Pro 13 (1024–1279px): убираем тесноту и вытянутые карточки */
+/* Планшеты / iPad Pro 13 (1024–1279px): перебиваем 80px -> 28px на .max-w-7xl */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  /* Возвращаем +96px ширины: 32px вместо 80px по бокам */
-  section > div,
-  header > div,
-  footer > div {
-    padding-left: 32px !important;
-    padding-right: 32px !important;
+  section .max-w-7xl,
+  header .max-w-7xl,
+  footer .max-w-7xl,
+  #heroSection > .nf-hero-wrap {
+    padding-left: 28px !important;
+    padding-right: 28px !important;
   }
 
-  /* Отрасли: 2 широкие карточки вместо 4 узких */
-  #industriesGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-  }
-
-  /* Услуги и отзывы: более компактные отступы и высота */
-  #servicesTrack > *,
-  #reviews .nf-rev-slide > div {
-    padding: 20px !important;
-  }
-
-  /* Кнопка в шапке не упирается в край */
-  #headerCtaBtn {
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-    font-size: 13px !important;
-    white-space: nowrap !important;
-    /* iPad Pro (1024–1199px): чтобы вся шапка и кнопка "Обсудить задачу" влезали целиком */
-@media (min-width: 1024px) and (max-width: 1199px) {
-  header > div {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-    gap: 10px !important;
-  }
+  /* Шапка: вся строка и кнопка "Обсудить задачу" влезают полностью */
   header nav {
     gap: 12px !important;
     font-size: 13px !important;
@@ -624,11 +591,23 @@ section[id] {
     white-space: nowrap !important;
   }
   #headerCtaBtn {
-    padding: 8px 12px !important;
-    font-size: 12px !important;
+    padding: 8px 14px !important;
+    font-size: 12.5px !important;
     white-space: nowrap !important;
     flex-shrink: 0 !important;
   }
-}
+
+  /* Услуги: шире и компактнее по высоте */
+  #servicesTrack {
+    gap: 14px !important;
+  }
+  #servicesTrack > * {
+    padding: 20px !important;
+  }
+
+  /* Отрасли: 2 широкие колонки вместо 4 узких */
+  #industriesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
   }
 }
