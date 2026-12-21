@@ -12,7 +12,7 @@
     width: 100% !important;
     box-sizing: border-box !important;
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 1200px) {
     section .max-w-7xl,
     header .max-w-7xl,
     footer .max-w-7xl,
