@@ -608,5 +608,27 @@ section[id] {
     padding-right: 14px !important;
     font-size: 13px !important;
     white-space: nowrap !important;
+    /* iPad Pro (1024–1199px): чтобы вся шапка и кнопка "Обсудить задачу" влезали целиком */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  header > div {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    gap: 10px !important;
+  }
+  header nav {
+    gap: 12px !important;
+    font-size: 13px !important;
+  }
+  header a[href^="tel:"] {
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+  #headerCtaBtn {
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+}
   }
 }
