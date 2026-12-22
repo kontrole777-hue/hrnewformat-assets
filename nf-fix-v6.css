@@ -594,5 +594,25 @@
   }
   body:has(#leadModal:not(.hidden)) #nfChatWidget,
   body:has(#searchOverlay:not(.hidden)) #nfChatWidget {
+    /* 28. Строгая обрезка луча .nf-orbit-beam ровно в 1.5px по контуру кнопки «Обсудить задачу» */
+#headerCtaBtn {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 1.5px !important;
+  border-radius: 12px !important;
+  isolation: isolate !important;
+  transform: translateZ(0) !important;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+#headerCtaBtn > .nf-orbit-beam {
+  position: absolute !important;
+  inset: -120% !important;
+  z-index: 0 !important;
+}
+#headerCtaBtn > span:last-child {
+  position: relative !important;
+  z-index: 10 !important;
+  border-radius: 10.5px !important;
+}
     z-index: 30 !important;
   }
