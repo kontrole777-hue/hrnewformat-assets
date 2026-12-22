@@ -170,46 +170,66 @@
     }
   }
 
+  window.nfSitewideSearchRender = render;
+
+  // Глобальный перехват в capture-фазе на window — срабатывает РАНЬШЕ старого поиска из шапки
+  window.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.id === 'nfSearchInput') {
+      e.stopImmediatePropagation();
+      e.stopPropagation();
+      render(t.value);
+      setTimeout(function () { render(t.value); }, 0);
+    }
+  }, true);
+
+  window.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t || t.id !== 'nfSearchInput') return;
+    var box = document.getElementById('nfSearchResults');
+    if (!box) return;
+    var rows = Array.from(box.querySelectorAll('a.nf-sw-item'));
+    if (!rows.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      activeIdx = (activeIdx + 1) % rows.length;
+      highlightActive(rows);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      activeIdx = (activeIdx - 1 + rows.length) % rows.length;
+      highlightActive(rows);
+    } else if (e.key === 'Enter' && activeIdx >= 0 && rows[activeIdx]) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.location.href = rows[activeIdx].getAttribute('href');
+    }
+  }, true);
+
+  window.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#nfSearchOpenBtn, #nfSearchMobBtn') : null;
+    if (btn) {
+      setTimeout(function () {
+        var inp = document.getElementById('nfSearchInput');
+        render(inp ? inp.value : '');
+      }, 80);
+    }
+    var clr = e.target && e.target.closest ? e.target.closest('#nfSearchClearBtn') : null;
+    if (clr) {
+      setTimeout(function () {
+        var inp = document.getElementById('nfSearchInput');
+        if (inp) { inp.value = ''; inp.focus(); }
+        render('');
+      }, 40);
+    }
+  }, true);
+
   function bind() {
     var input = document.getElementById('nfSearchInput');
     var box = document.getElementById('nfSearchResults');
     if (!input || !box || input.dataset.nfSwBound) return;
     input.dataset.nfSwBound = '1';
-
-    // Capture-фаза: наш единый поиск по всему сайту всегда работает одинаково и на главной, и на внутренних
-    input.addEventListener('input', function (e) {
-      e.stopImmediatePropagation();
-      render(input.value);
-    }, true);
-
-    input.addEventListener('keydown', function (e) {
-      var rows = Array.from(box.querySelectorAll('a.nf-sw-item'));
-      if (!rows.length) return;
-      if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        activeIdx = (activeIdx + 1) % rows.length;
-        highlightActive(rows);
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        activeIdx = (activeIdx - 1 + rows.length) % rows.length;
-        highlightActive(rows);
-      } else if (e.key === 'Enter' && activeIdx >= 0 && rows[activeIdx]) {
-        e.preventDefault();
-        window.location.href = rows[activeIdx].getAttribute('href');
-      }
-    }, true);
-
-    ['nfSearchOpenBtn', 'nfSearchMobBtn'].forEach(function (id) {
-      var b = document.getElementById(id);
-      if (b) b.addEventListener('click', function () {
-        setTimeout(function () { render(input.value); }, 40);
-      });
-    });
-
-    var clr = document.getElementById('nfSearchClearBtn');
-    if (clr) clr.addEventListener('click', function () {
-      setTimeout(function () { render(''); input.focus(); }, 20);
-    });
 
     box.addEventListener('mouseover', function (e) {
       var row = e.target.closest('a.nf-sw-item');
