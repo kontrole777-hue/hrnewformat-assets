@@ -592,9 +592,12 @@
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
   }
-  body:has(#leadModal:not(.hidden)) #nfChatWidget,
-  body:has(#searchOverlay:not(.hidden)) #nfChatWidget {
-    /* 28. Жёсткая фиксация рамки 1.5px вокруг кнопки «Обсудить задачу» */
+ body:has(#leadModal:not(.hidden)) #nfChatWidget,
+body:has(#searchOverlay:not(.hidden)) #nfChatWidget {
+  z-index: 30 !important;
+}
+
+/* 28. Жёсткая фиксация рамки 1.5px вокруг кнопки «Обсудить задачу» (на ПК 1200px+) */
 header button#headerCtaBtn {
   padding: 1.5px !important;
   border-radius: 12px !important;
@@ -612,5 +615,10 @@ header button#headerCtaBtn > span:last-child {
   z-index: 10 !important;
   border-radius: 10.5px !important;
 }
-    z-index: 30 !important;
+
+/* 29. Скрываем кнопку «Обсудить задачу» в шапке на всех экранах с бургер-меню (до 1199px) */
+@media (max-width: 1199px) {
+  header button#headerCtaBtn {
+    display: none !important;
   }
+}
