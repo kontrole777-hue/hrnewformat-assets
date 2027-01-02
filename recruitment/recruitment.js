@@ -694,10 +694,49 @@
 
   // 7. Lead form -> strictly window.nfSendLead (clean lead handler)
   let ch = 'Telegram';
+  const fContact = document.getElementById('fContact');
+  const fAgree = document.getElementById('fAgree');
+  function formatRuPhone(val) {
+    let d = val.replace(/\D/g, '');
+    if (!d) return '';
+    if (d[0] === '8' || d[0] === '7') d = d.slice(1);
+    d = d.slice(0, 10);
+    let out = '+7';
+    if (d.length > 0) out += ' (' + d.slice(0, 3);
+    if (d.length >= 3) out += ') ' + d.slice(3, 6);
+    if (d.length >= 6) out += '-' + d.slice(6, 8);
+    if (d.length >= 8) out += '-' + d.slice(8, 10);
+    return out;
+  }
+  fContact.addEventListener('input', () => {
+    const v = fContact.value;
+    if (!v) return;
+    // Auto-format with +7 if user is on Phone tab OR starts typing a phone number (digit or +)
+    const looksLikePhone = /^[+\d]/.test(v.trim()) && !/[a-zA-Zа-яА-Я@]/.test(v);
+    if (ch === 'Телефон' || looksLikePhone) {
+      fContact.value = formatRuPhone(v);
+    }
+  });
+  fContact.addEventListener('focus', () => {
+    if (ch === 'Телефон' && !fContact.value.trim()) {
+      fContact.value = '+7 ';
+    }
+  });
   document.querySelectorAll('.ct-ch').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.ct-ch').forEach(x => x.classList.remove('is-active'));
     b.classList.add('is-active');
     ch = b.dataset.ch;
+    if (ch === 'Телефон') {
+      fContact.placeholder = '+7 (999) 123-45-67';
+      if (!fContact.value.trim()) fContact.value = '+7 ';
+      fContact.focus();
+    } else if (ch === 'E-mail') {
+      fContact.placeholder = 'name@company.ru';
+      if (fContact.value.trim() === '+7') fContact.value = '';
+    } else {
+      fContact.placeholder = 'Телефон, Telegram или e-mail';
+      if (fContact.value.trim() === '+7') fContact.value = '';
+    }
   }));
   const form = document.getElementById('leadForm');
   const fMsg = document.getElementById('fMsg');
@@ -710,6 +749,11 @@
     if (!name || !contact) {
       fMsg.style.color = '#F87171';
       fMsg.textContent = 'Укажите имя и контакт для связи.';
+      return;
+    }
+    if (fAgree && !fAgree.checked) {
+      fMsg.style.color = '#F87171';
+      fMsg.textContent = 'Поставьте галочку согласия на обработку персональных данных.';
       return;
     }
     fSub.disabled = true;

@@ -21,7 +21,7 @@
 #ex-root .ex-acc-dark { color: #FF7A59; }
 
 /* HERO */
-#ex-root .ex-hero { position: relative; min-height: 680px; background: #1A1D20; color: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+#ex-root .ex-hero { position: relative; min-height: 800px; padding-top: 118px; background: #1A1D20; color: #FFFFFF; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; }
 #ex-root .ex-hero-bg { position: absolute; left: 0; right: 0; top: 0; bottom: 118px; z-index: 0; pointer-events: none; overflow: hidden; }
 #ex-root .ex-hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: right center; display: block; }
 #ex-root .ex-hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(26,29,32,0.94) 0%, rgba(26,29,32,0.80) 46%, rgba(26,29,32,0.28) 100%); }
@@ -44,6 +44,8 @@
 #ex-root .ex-ed-head { display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; color: #CBD5E1; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.12); }
 #ex-root .ex-ed-head a { color: #FF7A59; text-decoration: none; }
 #ex-root .ex-hero-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.12); }
+#ex-root .ex-hero-kpis > .ex-kpi { padding-left: 0; }
+#ex-root .ex-hero-kpis > .ex-kpi + .ex-kpi { border-left: 1px solid rgba(255,255,255,0.16); padding-left: 22px; }
 #ex-root .ex-kpi { display: flex; flex-direction: column; gap: 3px; }
 #ex-root .ex-kpi strong { font-size: 24px; font-weight: 800; color: #FFFFFF; letter-spacing: -.02em; line-height: 1.1; }
 #ex-root .ex-kpi span { font-size: 12px; color: #94A3B8; }
@@ -63,6 +65,8 @@
   #ex-root .ex-hero-bg { top: 0; bottom: 0; }
   #ex-root .ex-hero-grid { grid-template-columns: 1fr; gap: 26px; }
   #ex-root .ex-hero-kpis { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  #ex-root .ex-hero-kpis > .ex-kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
+  #ex-root .ex-hero-kpis > .ex-kpi:nth-child(even) { border-left: 1px solid rgba(255,255,255,0.16); padding-left: 14px; }
   #ex-root .ex-wrap { padding: 0 18px; }
   #ex-root .ex-section { padding: 54px 0; }
 }
@@ -1391,6 +1395,34 @@
 @media (max-width: 680px) {
   #ex-root .rec-cmp-grid > .rec-cmp-card, #ex-root .lc-grid > .lc-card { flex: 0 0 85% !important; min-width: 260px !important; }
 }
+
+/* v72: PDn consent checkbox styling */
+#ex-root .ct-agree {
+  display: flex; align-items: flex-start; gap: 10px;
+  cursor: pointer; font-size: 12px; color: #94A3B8; line-height: 1.45;
+  user-select: none; margin: 2px 0;
+}
+#ex-root .ct-agree input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  flex: 0 0 18px; width: 18px; height: 18px; margin-top: 1px;
+  border-radius: 5px; border: 1.5px solid rgba(255,255,255,0.28);
+  background: #1A1D20; cursor: pointer; position: relative;
+  transition: background .16s ease, border-color .16s ease;
+}
+#ex-root .ct-agree input[type="checkbox"]:checked {
+  background: #E83E14; border-color: #E83E14;
+}
+#ex-root .ct-agree input[type="checkbox"]:checked::after {
+  content: ''; position: absolute; left: 5px; top: 2px;
+  width: 5px; height: 9px; border: solid #FFFFFF;
+  border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+#ex-root .ct-agree input[type="checkbox"]:focus-visible {
+  outline: 2px solid #FF7A59; outline-offset: 2px;
+}
+#ex-root .ct-agree a { color: #CBD5E1; text-decoration: underline; }
+#ex-root .ct-agree a:hover { color: #FF7A59; }
+
 /* Non-breaking readability polish on small badges/links */
 #ex-root .lc-tag-res, #ex-root .gd-b, #ex-root .rec-tier-disc, #ex-root .geo-rf-badge, #ex-root .bn-link, #ex-root .lc-go {
   white-space: nowrap;
